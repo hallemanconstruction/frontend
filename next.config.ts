@@ -1,7 +1,14 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
-  /* config options here */
+  async rewrites() {
+    return [
+      {
+        source: '/api/:path*',
+        destination: 'petersuz-001-site1.ltempurl.com/api/:path*',
+      },
+    ];
+  },
 };
 
 export default nextConfig;
