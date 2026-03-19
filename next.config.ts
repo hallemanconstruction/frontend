@@ -5,7 +5,7 @@ const nextConfig: NextConfig = {
     return [
       {
         source: '/api/:path*',
-        destination: 'petersuz-001-site1.ltempurl.com/api/:path*',
+        destination: 'http://petersuz-001-site1.ltempurl.com/api/:path*',
       },
     ];
   },
