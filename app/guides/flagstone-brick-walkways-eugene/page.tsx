@@ -1,6 +1,7 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
-
+import Header from '../../components/Header'
+import Footer from '../../components/Footer'
 
 export const metadata: Metadata = {
   title: 'Flagstone & Brick Walkway Installation in Eugene, OR — Costs, Materials & What to Expect (2026) | Halleman Construction',
@@ -107,7 +108,7 @@ export default function FlagstoneBrickWalkwaysGuide() {
         />
       ))}
 
-      
+      <Header />
       <main>
         {/* Hero */}
         <section className="bg-secondary text-white py-16">
@@ -411,7 +412,7 @@ export default function FlagstoneBrickWalkwaysGuide() {
           </div>
         </section>
       </main>
-      
+      <Footer />
     </>
   )
 }
