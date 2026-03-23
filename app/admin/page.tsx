@@ -140,7 +140,7 @@ export default function AdminDashboard() {
   // Loading state
   if (authLoading) {
     return (
-      <div className="min-h-screen flex items-center justify-center" style={{ background: 'linear-gradient(135deg, #2c3e50 0%, #34495e 100%)' }}>
+      <div className="min-h-screen flex items-center justify-center" style={{ background: 'linear-gradient(180deg, #0f1923 0%, #1a2535 100%)' }}>
         <div className="text-center">
           <div className="inline-block w-10 h-10 border-4 border-white/20 border-t-[#d4662a] rounded-full animate-spin mb-4" />
           <p className="text-white/70 text-sm">Loading...</p>
@@ -152,7 +152,7 @@ export default function AdminDashboard() {
 // Login / Register screen
   if (!isAuthenticated) {
     return (
-      <div className="min-h-screen flex items-center justify-center p-4" style={{ background: 'linear-gradient(135deg, #2c3e50 0%, #34495e 100%)' }}>
+      <div className="min-h-screen flex items-center justify-center p-4" style={{ background: 'linear-gradient(180deg, #0f1923 0%, #1a2535 100%)' }}>
         <div className="w-full max-w-md">
           <div className="bg-white shadow-2xl overflow-hidden" style={{ borderRadius: '10px' }}>
             <div className="px-8 pt-10 pb-5 text-center">
@@ -321,7 +321,7 @@ export default function AdminDashboard() {
   return (
     <div className="min-h-screen" style={{ background: '#f8f9fa' }}>
       {/* Header */}
-      <header style={{ background: 'linear-gradient(135deg, #2c3e50 0%, #34495e 100%)', boxShadow: '0 2px 10px rgba(0,0,0,0.15)' }}>
+      <header style={{ background: 'linear-gradient(180deg, #0f1923 0%, #1a2535 100%)', boxShadow: '0 2px 10px rgba(0,0,0,0.15)' }}>
         <div style={{ maxWidth: '1200px', margin: '0 auto', padding: '0 2rem' }}>
           <div className="flex justify-between items-center" style={{ padding: '1rem 0' }}>
             <div className="flex items-center gap-3">

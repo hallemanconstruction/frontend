@@ -1,5 +1,20 @@
 import type { Metadata } from 'next'
+import { Barlow_Condensed, Barlow } from 'next/font/google'
 import './globals.css'
+
+const barlowCondensed = Barlow_Condensed({
+  subsets: ['latin'],
+  weight: ['400', '600', '700', '800', '900'],
+  variable: '--font-barlow-condensed',
+  display: 'swap',
+})
+
+const barlow = Barlow({
+  subsets: ['latin'],
+  weight: ['400', '500', '600'],
+  variable: '--font-barlow',
+  display: 'swap',
+})
 
 export const metadata: Metadata = {
   title: 'Halleman Construction LLC | Eugene\'s Trusted Remodeling Contractor',
@@ -13,7 +28,7 @@ export default function RootLayout({
 }) {
   return (
     <html lang="en">
-      <body>{children}</body>
+      <body className={`${barlowCondensed.variable} ${barlow.variable}`}>{children}</body>
     </html>
   )
 }

@@ -40,20 +40,32 @@ export default function ServiceEstimator({ defaultType }: { defaultType: string 
   }
 
   return (
-    <div className="max-w-xl mx-auto bg-white p-8 shadow-lg border border-gray-200">
-      <h3 className="font-bold text-lg text-center mb-6">{rates.label} Cost Estimator</h3>
+    <div style={{ maxWidth: '540px', margin: '0 auto', background: 'white', padding: '2rem', border: '2px solid #e5e7eb', borderRadius: '8px', borderTop: '3px solid #d4662a' }}>
+      <h3 style={{ fontFamily: 'var(--font-barlow-condensed)', fontWeight: 900, fontSize: '1.3rem', textTransform: 'uppercase', letterSpacing: '0.04em', color: '#0f1923', textAlign: 'center', marginBottom: '1.5rem' }}>
+        {rates.label} Cost Estimator
+      </h3>
 
       {rates.unit !== 'project' && (
-        <div className="mb-6">
-          <div className="flex justify-between items-baseline mb-2">
-            <label className="font-semibold text-gray-700">Project Size</label>
-            <span className="bg-[#2c3e50] text-white px-3 py-1 text-sm font-bold">{size} {rates.unit}</span>
+        <div style={{ marginBottom: '1.5rem' }}>
+          <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'baseline', marginBottom: '0.6rem' }}>
+            <label style={{ fontFamily: 'var(--font-barlow-condensed)', fontWeight: 700, fontSize: '0.8rem', textTransform: 'uppercase', letterSpacing: '0.1em', color: '#0f1923' }}>
+              Project Size
+            </label>
+            <span style={{ background: '#0f1923', color: 'white', padding: '0.25rem 0.65rem', fontSize: '0.82rem', fontWeight: 700, borderRadius: '3px' }}>
+              {size} {rates.unit}
+            </span>
           </div>
-          <div className="relative w-full h-8 flex items-center">
-            <div className="absolute left-0 right-0 h-1.5 bg-gray-200 rounded-full" />
+          <div style={{ position: 'relative', width: '100%', height: '32px', display: 'flex', alignItems: 'center' }}>
+            <div style={{ position: 'absolute', left: 0, right: 0, height: '4px', background: '#e5e7eb', borderRadius: '2px' }} />
             <div
-              className="absolute left-0 h-1.5 bg-[#d4662a] rounded-full"
-              style={{ width: `${((size - rates.minSize) / (rates.maxSize - rates.minSize)) * 100}%` }}
+              style={{
+                position: 'absolute',
+                left: 0,
+                height: '4px',
+                background: '#d4662a',
+                borderRadius: '2px',
+                width: `${((size - rates.minSize) / (rates.maxSize - rates.minSize)) * 100}%`,
+              }}
             />
             <input
               type="range"
@@ -62,32 +74,53 @@ export default function ServiceEstimator({ defaultType }: { defaultType: string 
               step={rates.step}
               value={size}
               onChange={(e) => { setSize(Number(e.target.value)); setCalculated(false) }}
-              className="absolute w-full h-8 opacity-0 cursor-pointer z-10"
+              style={{ position: 'absolute', width: '100%', height: '32px', opacity: 0, cursor: 'pointer', zIndex: 10 }}
             />
             <div
-              className="absolute w-5 h-5 bg-[#d4662a] border-2 border-white shadow-md rounded-full pointer-events-none"
-              style={{ left: `calc(${((size - rates.minSize) / (rates.maxSize - rates.minSize)) * 100}% - 10px)` }}
+              style={{
+                position: 'absolute',
+                width: '18px',
+                height: '18px',
+                background: '#d4662a',
+                border: '2px solid white',
+                boxShadow: '0 2px 6px rgba(0,0,0,0.2)',
+                borderRadius: '50%',
+                pointerEvents: 'none',
+                left: `calc(${((size - rates.minSize) / (rates.maxSize - rates.minSize)) * 100}% - 9px)`,
+              }}
             />
           </div>
-          <div className="flex justify-between text-xs text-gray-400 mt-1">
+          <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: '0.72rem', color: '#9ca3af', marginTop: '0.3rem' }}>
             <span>{rates.minSize}</span>
             <span>{rates.maxSize} {rates.unit}</span>
           </div>
         </div>
       )}
 
-      <div className="mb-6">
-        <label className="font-semibold text-gray-700 block mb-2">Project Tier</label>
-        <div className="grid grid-cols-3 gap-3">
+      <div style={{ marginBottom: '1.5rem' }}>
+        <label style={{ fontFamily: 'var(--font-barlow-condensed)', fontWeight: 700, fontSize: '0.8rem', textTransform: 'uppercase', letterSpacing: '0.1em', color: '#0f1923', display: 'block', marginBottom: '0.6rem' }}>
+          Project Tier
+        </label>
+        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: '0.5rem' }}>
           {TIERS.map((t) => (
             <button
               key={t.key}
               onClick={() => { setTier(t.key); setCalculated(false) }}
-              className={`py-3 text-center border-2 transition-all text-sm font-semibold ${
-                tier === t.key
-                  ? 'border-[#d4662a] bg-orange-50 text-[#d4662a]'
-                  : 'border-gray-200 text-gray-600 hover:border-gray-300'
-              }`}
+              style={{
+                padding: '0.65rem 0.5rem',
+                textAlign: 'center',
+                border: `2px solid ${tier === t.key ? '#d4662a' : '#e5e7eb'}`,
+                background: tier === t.key ? 'rgba(212,102,42,0.05)' : 'white',
+                borderRadius: '4px',
+                cursor: 'pointer',
+                fontFamily: 'var(--font-barlow-condensed)',
+                fontWeight: 800,
+                fontSize: '0.85rem',
+                textTransform: 'uppercase' as const,
+                letterSpacing: '0.06em',
+                color: tier === t.key ? '#d4662a' : '#374151',
+                transition: 'all 0.15s',
+              }}
             >
               {t.label}
             </button>
@@ -98,28 +131,35 @@ export default function ServiceEstimator({ defaultType }: { defaultType: string 
       {!calculated ? (
         <button
           onClick={calculate}
-          className="w-full bg-[#d4662a] hover:bg-[#b85521] text-white font-bold py-3 transition-colors"
+          className="w-full text-white font-bold py-3 transition-colors"
+          style={{ background: '#d4662a', border: 'none', borderRadius: '4px', fontFamily: 'var(--font-barlow-condensed)', fontSize: '1rem', textTransform: 'uppercase', letterSpacing: '0.08em', cursor: 'pointer' }}
+          onMouseOver={(e) => (e.currentTarget.style.background = '#b85521')}
+          onMouseOut={(e) => (e.currentTarget.style.background = '#d4662a')}
         >
           Calculate Estimate
         </button>
       ) : (
         <div>
-          <div className="bg-green-50 border border-green-200 p-6 text-center mb-4">
-            <p className="text-green-700/60 text-sm font-medium mb-1 uppercase tracking-wide">Estimated Cost</p>
-            <p className="text-3xl font-extrabold text-green-700">
+          <div style={{ background: '#f5f4f0', border: '2px solid #d4662a', borderRadius: '4px', padding: '1.5rem', textAlign: 'center', marginBottom: '0.75rem' }}>
+            <p style={{ fontFamily: 'var(--font-barlow-condensed)', fontSize: '0.72rem', fontWeight: 700, textTransform: 'uppercase', letterSpacing: '0.2em', color: '#d4662a', marginBottom: '0.5rem' }}>
+              Estimated Cost
+            </p>
+            <p style={{ fontFamily: 'var(--font-barlow-condensed)', fontSize: '2.5rem', fontWeight: 900, color: '#0f1923', lineHeight: 1 }}>
               ${low.toLocaleString()} &ndash; ${high.toLocaleString()}
             </p>
-            <p className="text-xs text-green-600/50 mt-2">Based on Lane County, OR rates</p>
+            <p style={{ fontSize: '0.72rem', color: '#9ca3af', marginTop: '0.4rem' }}>Based on Lane County, OR rates</p>
           </div>
           <Link
             href="/contact"
-            className="block w-full bg-[#d4662a] hover:bg-[#b85521] text-white font-bold py-3 text-center transition-colors"
+            className="block w-full text-white font-bold py-3 text-center transition-colors"
+            style={{ background: '#d4662a', borderRadius: '4px', textDecoration: 'none', fontFamily: 'var(--font-barlow-condensed)', fontSize: '1rem', textTransform: 'uppercase', letterSpacing: '0.08em', display: 'block', marginBottom: '0.5rem' }}
           >
             Get an Exact Quote
           </Link>
           <button
             onClick={() => setCalculated(false)}
-            className="w-full mt-2 text-sm text-gray-400 hover:text-gray-600 py-2"
+            className="w-full text-sm py-2"
+            style={{ background: 'none', border: 'none', cursor: 'pointer', color: '#9ca3af', fontFamily: 'var(--font-barlow-condensed)', letterSpacing: '0.06em' }}
           >
             Adjust estimate
           </button>

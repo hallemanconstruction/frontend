@@ -7,7 +7,11 @@ export default function Footer() {
         <div className="footer-content">
           <div className="footer-column">
             <h3>Halleman Construction LLC</h3>
-            <p>Eugene&apos;s trusted remodeling contractor</p>
+            <p className="footer-tagline">Eugene&apos;s trusted remodeling contractor</p>
+            <div className="footer-social">
+              <a href="#" className="social-link">Facebook</a>
+              <a href="#" className="social-link">Instagram</a>
+            </div>
             <p className="footer-license">Licensed • Bonded • Insured<br />Oregon CCB #[number]</p>
           </div>
           <div className="footer-column">
@@ -27,16 +31,15 @@ export default function Footer() {
               <li><span>Cottage Grove, OR</span></li>
               <li><span>Veneta, OR</span></li>
               <li><span>Coburg, OR</span></li>
+              <li><span>Springfield, OR</span></li>
             </ul>
           </div>
           <div className="footer-column">
             <h4>Contact</h4>
-            <p><a href="tel:5415254133">(541) 525-4133</a></p>
-            <p><a href="mailto:info@hallemanconstructionllc.com">info@hallemanconstructionllc.com</a></p>
-            <div className="footer-social">
-              <a href="#" className="social-link">Facebook</a>
-              <a href="#" className="social-link">Instagram</a>
-            </div>
+            <ul>
+              <li><a href="tel:5415254133">(541) 525-4133</a></li>
+              <li><a href="mailto:info@hallemanconstructionllc.com">info@hallemanconstructionllc.com</a></li>
+            </ul>
           </div>
         </div>
         <div className="footer-bottom">

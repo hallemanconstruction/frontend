@@ -8,11 +8,14 @@ export default function Hero({ onOpenEstimator }: HeroProps) {
   return (
     <section className="hero" id="home">
       <div className="container">
-        <h2 className="hero-title">Eugene&apos;s Trusted Remodeling Contractor</h2>
-        <p className="hero-subtitle">Licensed. Bonded. Insured.</p>
-        <p className="hero-description">
-          Transform your home with expert craftsmanship. From kitchens and bathrooms to custom decks and tile work,
-          we bring over 15 years of experience to every project.
+        <p className="hero-eyebrow">Eugene, Oregon&apos;s Trusted Contractor</p>
+        <h2 className="hero-title">
+          Built Right.
+          <span className="accent">Built to Last.</span>
+        </h2>
+        <p className="hero-subtitle">
+          Expert home remodeling from kitchens and bathrooms to custom decks and tile work —
+          15+ years of craftsmanship serving Lane County.
         </p>
         <div className="hero-cta">
           <button className="btn-primary" onClick={onOpenEstimator}>Get Your Free Estimate</button>
@@ -29,7 +32,11 @@ export default function Hero({ onOpenEstimator }: HeroProps) {
           </div>
           <div className="trust-item">
             <span className="trust-icon">✓</span>
-            <span>Family Owned</span>
+            <span>Family Owned &amp; Operated</span>
+          </div>
+          <div className="trust-item">
+            <span className="trust-icon">✓</span>
+            <span>Oregon CCB Licensed</span>
           </div>
         </div>
       </div>

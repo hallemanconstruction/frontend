@@ -11,12 +11,10 @@ type PageProps = {
   params: Promise<{ slug: string }>
 }
 
-// Pre-build all SEO pages at build time
 export function generateStaticParams() {
   return getAllSlugs().map((slug) => ({ slug }))
 }
 
-// Dynamic metadata per page
 export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
   const { slug } = await params
   const page = getSeoPageBySlug(slug)
@@ -27,9 +25,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   return {
     title: page.title,
     description: page.description,
-    alternates: {
-      canonical: url,
-    },
+    alternates: { canonical: url },
     openGraph: {
       title: page.title,
       description: page.description,
@@ -41,11 +37,9 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   }
 }
 
-// JSON-LD structured data
 function generateJsonLd(page: SeoPage) {
   const schemas = []
 
-  // LocalBusiness schema
   schemas.push({
     '@context': 'https://schema.org',
     '@type': 'HomeAndConstructionBusiness',
@@ -69,7 +63,6 @@ function generateJsonLd(page: SeoPage) {
     priceRange: '$$',
   })
 
-  // Service schema
   schemas.push({
     '@context': 'https://schema.org',
     '@type': 'Service',
@@ -80,14 +73,10 @@ function generateJsonLd(page: SeoPage) {
       name: 'Halleman Construction LLC',
       telephone: '+1-541-525-4133',
     },
-    areaServed: {
-      '@type': 'City',
-      name: page.city,
-    },
+    areaServed: { '@type': 'City', name: page.city },
     serviceType: page.service,
   })
 
-  // FAQ schema
   if (page.faq.length > 0) {
     schemas.push({
       '@context': 'https://schema.org',
@@ -95,10 +84,7 @@ function generateJsonLd(page: SeoPage) {
       mainEntity: page.faq.map((item) => ({
         '@type': 'Question',
         name: item.question,
-        acceptedAnswer: {
-          '@type': 'Answer',
-          text: item.answer,
-        },
+        acceptedAnswer: { '@type': 'Answer', text: item.answer },
       })),
     })
   }
@@ -114,7 +100,6 @@ export default async function ServicePage({ params }: PageProps) {
   const schemas = generateJsonLd(page)
   const contentParagraphs = page.content.split('\n\n')
 
-  // Find related pages (same service, different cities OR same city, different services)
   const relatedPages = seoPages.filter(
     (p) =>
       p.slug !== page.slug &&
@@ -126,76 +111,61 @@ export default async function ServicePage({ params }: PageProps) {
 
   return (
     <>
-      {/* JSON-LD Schema Markup */}
       {schemas.map((schema, i) => (
-        <script
-          key={i}
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }}
-        />
+        <script key={i} type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }} />
       ))}
 
       <Header />
       <main>
-        {/* Hero Section */}
-        <section className="bg-secondary text-white py-16">
+        {/* Hero */}
+        <section className="page-hero">
           <div className="container">
-            <nav className="text-sm text-gray-300 mb-4">
-              <Link href="/" className="hover:text-white">Home</Link>
-              <span className="mx-2">/</span>
-              <Link href="/services" className="hover:text-white">Services</Link>
-              <span className="mx-2">/</span>
-              <span className="text-white">{page.service} — {page.city}</span>
+            <nav className="breadcrumb">
+              <Link href="/">Home</Link>
+              <span className="sep">/</span>
+              <Link href="/services">Services</Link>
+              <span className="sep">/</span>
+              <span className="current">{page.service} — {page.city}</span>
             </nav>
-            <h1 className="text-4xl md:text-5xl font-bold mb-4">{page.h1}</h1>
-            <p className="text-xl text-gray-200 max-w-2xl">{page.heroSubtitle}</p>
-            <div className="mt-8 flex flex-col sm:flex-row gap-4">
-              <Link href="/contact" className="btn-primary inline-block text-center">
-                Get Free Estimate
-              </Link>
-              <a href="tel:5415254133" className="btn-secondary inline-block text-center">
-                Call (541) 525-4133
-              </a>
+            <h1>{page.h1}</h1>
+            <p>{page.heroSubtitle}</p>
+            <div className="page-hero-actions">
+              <Link href="/contact" className="btn-primary">Get Free Estimate</Link>
+              <a href="tel:5415254133" className="btn-secondary">Call (541) 525-4133</a>
             </div>
           </div>
         </section>
 
-        {/* Intro + Features */}
+        {/* Intro + Features Sidebar */}
         <section className="section-padding">
           <div className="container">
-            <div className="max-w-4xl mx-auto">
-              <div className="grid grid-cols-1 lg:grid-cols-3 gap-12">
-                <div className="lg:col-span-2">
-                  <h2 className="text-3xl font-bold mb-6 text-secondary">
+            <div style={{ maxWidth: '960px', margin: '0 auto' }}>
+              <div style={{ display: 'grid', gridTemplateColumns: '1fr 300px', gap: '3rem', alignItems: 'start' }}>
+                <div>
+                  <h2 style={{ fontFamily: 'var(--font-barlow-condensed)', fontWeight: 900, fontSize: '2rem', textTransform: 'uppercase', letterSpacing: '0.03em', color: '#0f1923', marginBottom: '1.25rem', lineHeight: 1.05 }}>
                     {page.service} in {page.city}
                   </h2>
-                  <p className="text-gray-700 text-lg leading-relaxed mb-8">{page.intro}</p>
-
+                  <p style={{ color: '#374151', fontSize: '1.05rem', lineHeight: 1.75, marginBottom: '1.5rem' }}>{page.intro}</p>
                   {contentParagraphs.map((paragraph, i) => (
-                    <p key={i} className="text-gray-600 leading-relaxed mb-4">{paragraph}</p>
+                    <p key={i} style={{ color: '#6b7280', lineHeight: 1.75, marginBottom: '1rem', fontSize: '0.95rem' }}>{paragraph}</p>
                   ))}
                 </div>
 
-                <div>
-                  <div className="bg-gray-50 p-6 sticky top-4">
-                    <h3 className="font-bold text-lg text-secondary mb-4">What We Offer</h3>
-                    <ul className="space-y-3">
-                      {page.features.map((feature, i) => (
-                        <li key={i} className="flex items-start gap-2 text-gray-700">
-                          <span className="text-primary font-bold mt-0.5">&#10003;</span>
-                          <span>{feature}</span>
-                        </li>
+                <div className="features-sidebar">
+                  <h3>What We Offer</h3>
+                  <ul className="feature-list">
+                    {page.features.map((feature, i) => (
+                      <li key={i}>{feature}</li>
+                    ))}
+                  </ul>
+                  <div style={{ marginTop: '1.5rem', paddingTop: '1.25rem', borderTop: '1px solid #e5e7eb' }}>
+                    <p style={{ fontFamily: 'var(--font-barlow-condensed)', fontSize: '0.72rem', fontWeight: 700, textTransform: 'uppercase', letterSpacing: '0.15em', color: '#9ca3af', marginBottom: '0.6rem' }}>
+                      Serving {page.city} and:
+                    </p>
+                    <div className="area-tags">
+                      {page.nearbyAreas.map((area) => (
+                        <span key={area} className="area-tag">{area}</span>
                       ))}
-                    </ul>
-                    <div className="mt-6 pt-6 border-t border-gray-200">
-                      <p className="text-sm text-gray-500 mb-2">Serving {page.city} and:</p>
-                      <div className="flex flex-wrap gap-2">
-                        {page.nearbyAreas.map((area) => (
-                          <span key={area} className="text-xs bg-white px-2 py-1 border border-gray-200 text-gray-600">
-                            {area}
-                          </span>
-                        ))}
-                      </div>
                     </div>
                   </div>
                 </div>
@@ -206,14 +176,15 @@ export default async function ServicePage({ params }: PageProps) {
 
         {/* Estimator */}
         {page.estimatorType && (
-          <section className="section-padding bg-gray-50">
+          <section className="section-padding" style={{ background: '#f5f4f0' }}>
             <div className="container">
-              <div className="max-w-2xl mx-auto text-center mb-8">
-                <h2 className="text-3xl font-bold mb-4 text-secondary">
-                  Get an Instant {page.service} Estimate
+              <div style={{ maxWidth: '600px', margin: '0 auto', textAlign: 'center', marginBottom: '2.5rem' }}>
+                <p className="section-eyebrow" style={{ justifyContent: 'center' }}>Free Tool</p>
+                <h2 style={{ fontFamily: 'var(--font-barlow-condensed)', fontWeight: 900, fontSize: '2rem', textTransform: 'uppercase', letterSpacing: '0.03em', color: '#0f1923', marginBottom: '0.75rem', lineHeight: 1.05 }}>
+                  Instant {page.service} Estimate
                 </h2>
-                <p className="text-gray-600">
-                  Use our free estimator tool to get an instant cost range for your {page.service.toLowerCase()} project in {page.city}. Based on current Lane County contractor rates.
+                <p style={{ color: '#6b7280', fontSize: '0.95rem' }}>
+                  Get an instant cost range for your {page.service.toLowerCase()} project in {page.city}. Based on current Lane County contractor rates.
                 </p>
               </div>
               <ServiceEstimator defaultType={page.estimatorType} />
@@ -221,19 +192,20 @@ export default async function ServicePage({ params }: PageProps) {
           </section>
         )}
 
-        {/* FAQ Section */}
+        {/* FAQ */}
         {page.faq.length > 0 && (
           <section className="section-padding">
             <div className="container">
-              <div className="max-w-3xl mx-auto">
-                <h2 className="text-3xl font-bold mb-8 text-secondary">
-                  Frequently Asked Questions
-                </h2>
-                <div className="space-y-6">
+              <div style={{ maxWidth: '760px', margin: '0 auto' }}>
+                <div className="section-header" style={{ textAlign: 'left', marginBottom: '2.5rem' }}>
+                  <p className="section-eyebrow" style={{ justifyContent: 'flex-start' }}>Common Questions</p>
+                  <h2 style={{ textAlign: 'left' }}>Frequently Asked Questions</h2>
+                </div>
+                <div>
                   {page.faq.map((item, i) => (
-                    <div key={i} className="border-b border-gray-200 pb-6">
-                      <h3 className="font-bold text-lg text-gray-900 mb-2">{item.question}</h3>
-                      <p className="text-gray-600 leading-relaxed">{item.answer}</p>
+                    <div key={i} className="faq-item">
+                      <h3>{item.question}</h3>
+                      <p>{item.answer}</p>
                     </div>
                   ))}
                 </div>
@@ -242,22 +214,19 @@ export default async function ServicePage({ params }: PageProps) {
           </section>
         )}
 
-        {/* Related Services / Cities */}
+        {/* Related Services */}
         {relatedPages.length > 0 && (
-          <section className="section-padding bg-gray-50">
+          <section className="section-padding" style={{ background: '#f5f4f0' }}>
             <div className="container">
-              <h2 className="text-2xl font-bold mb-6 text-secondary text-center">
-                Related Services
-              </h2>
-              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 max-w-4xl mx-auto">
+              <div className="section-header">
+                <p className="section-eyebrow">More Options</p>
+                <h2>Related Services</h2>
+              </div>
+              <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))', gap: '1rem', maxWidth: '900px', margin: '0 auto' }}>
                 {relatedPages.map((related) => (
-                  <Link
-                    key={related.slug}
-                    href={`/services/${related.slug}`}
-                    className="bg-white p-4 border border-gray-200 hover:border-primary hover:shadow-md transition-all"
-                  >
-                    <span className="font-semibold text-secondary block">{related.service}</span>
-                    <span className="text-sm text-gray-500">{related.city}, OR</span>
+                  <Link key={related.slug} href={`/services/${related.slug}`} className="related-card">
+                    <span className="related-service">{related.service}</span>
+                    <span className="related-city">{related.city}, OR</span>
                   </Link>
                 ))}
               </div>
@@ -265,22 +234,18 @@ export default async function ServicePage({ params }: PageProps) {
           </section>
         )}
 
-        {/* CTA Section */}
-        <section className="section-padding bg-secondary text-white">
-          <div className="container text-center">
-            <h2 className="text-3xl font-bold mb-4">
-              Ready to Start Your {page.service} Project?
-            </h2>
-            <p className="text-xl text-gray-200 mb-8 max-w-2xl mx-auto">
-              Contact us today for a free estimate on your {page.service.toLowerCase()} project in {page.city}. Licensed, bonded, and insured.
-            </p>
-            <div className="flex flex-col sm:flex-row gap-4 justify-center">
-              <Link href="/contact" className="btn-primary">
-                Get Free Estimate
-              </Link>
-              <a href="tel:5415254133" className="bg-white text-secondary font-bold px-8 py-3 hover:bg-gray-100 transition-colors inline-block">
-                Call (541) 525-4133
-              </a>
+        {/* CTA */}
+        <section className="cta-section">
+          <div className="container">
+            <div className="cta-content">
+              <h2>Start Your {page.service} Project</h2>
+              <p>
+                Contact us today for a free estimate in {page.city}. Licensed, bonded, and insured.
+              </p>
+              <div className="cta-buttons">
+                <Link href="/contact" className="btn-cta-white">Get Free Estimate</Link>
+                <a href="tel:5415254133" className="btn-phone-large">Call (541) 525-4133</a>
+              </div>
             </div>
           </div>
         </section>

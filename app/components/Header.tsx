@@ -9,12 +9,6 @@ interface HeaderProps {
 export default function Header({ onOpenEstimator }: HeaderProps) {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false)
 
-  const handleEstimate = () => {
-    if (onOpenEstimator) {
-      onOpenEstimator()
-    }
-  }
-
   return (
     <header className="header">
       <div className="container">
@@ -38,12 +32,12 @@ export default function Header({ onOpenEstimator }: HeaderProps) {
           <div className="header-cta">
             <a href="tel:5415254133" className="btn-phone">(541) 525-4133</a>
             {onOpenEstimator ? (
-              <button onClick={handleEstimate} className="btn-estimate">
-                Get Free Estimate
+              <button onClick={onOpenEstimator} className="btn-estimate">
+                Free Estimate
               </button>
             ) : (
               <Link href="/contact" className="btn-estimate">
-                Get Free Estimate
+                Free Estimate
               </Link>
             )}
           </div>
@@ -51,6 +45,7 @@ export default function Header({ onOpenEstimator }: HeaderProps) {
           <button
             className="mobile-menu-toggle"
             onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
+            aria-label="Toggle menu"
           >
             <span></span>
             <span></span>
@@ -62,17 +57,19 @@ export default function Header({ onOpenEstimator }: HeaderProps) {
           <div className="mobile-menu">
             <nav>
               <ul>
-                <li><Link href="/">Home</Link></li>
-                <li><Link href="/services">Services</Link></li>
-                <li><Link href="/gallery">Gallery</Link></li>
-                <li><Link href="/about">About</Link></li>
-                <li><Link href="/contact">Contact</Link></li>
+                <li><Link href="/" onClick={() => setMobileMenuOpen(false)}>Home</Link></li>
+                <li><Link href="/services" onClick={() => setMobileMenuOpen(false)}>Services</Link></li>
+                <li><Link href="/gallery" onClick={() => setMobileMenuOpen(false)}>Gallery</Link></li>
+                <li><Link href="/about" onClick={() => setMobileMenuOpen(false)}>About</Link></li>
+                <li><Link href="/contact" onClick={() => setMobileMenuOpen(false)}>Contact</Link></li>
                 <li><a href="tel:5415254133" className="btn-phone">(541) 525-4133</a></li>
                 <li>
                   {onOpenEstimator ? (
-                    <button onClick={handleEstimate} className="btn-estimate">Get Free Estimate</button>
+                    <button onClick={() => { onOpenEstimator(); setMobileMenuOpen(false) }} className="btn-estimate">
+                      Free Estimate
+                    </button>
                   ) : (
-                    <Link href="/contact" className="btn-estimate">Get Free Estimate</Link>
+                    <Link href="/contact" className="btn-estimate">Free Estimate</Link>
                   )}
                 </li>
               </ul>
