@@ -104,7 +104,7 @@ export default function Contact() {
         {/* Contact Section */}
         <section className="section-padding">
           <div className="container">
-            <div style={{ display: 'grid', gridTemplateColumns: '1fr 1.4fr', gap: '5rem', alignItems: 'start', maxWidth: '1100px', margin: '0 auto' }}>
+            <div className="contact-layout-grid">
 
               {/* Contact Info */}
               <div>
@@ -160,7 +160,7 @@ export default function Contact() {
                       </div>
                     )}
 
-                    <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '1rem' }}>
+                    <div className="form-row-2">
                       <div>
                         <label style={labelStyle}>Full Name *</label>
                         <input type="text" name="fullName" value={formData.fullName} onChange={handleChange} required style={inputStyle} {...focusHandlers} />
@@ -176,7 +176,7 @@ export default function Contact() {
                       <input type="email" name="email" value={formData.email} onChange={handleChange} required style={inputStyle} {...focusHandlers} />
                     </div>
 
-                    <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '1rem' }}>
+                    <div className="form-row-2">
                       <div>
                         <label style={labelStyle}>Project Type *</label>
                         <select name="projectType" value={formData.projectType} onChange={handleChange} required style={inputStyle} {...focusHandlers}>
@@ -203,7 +203,7 @@ export default function Contact() {
                       </div>
                     </div>
 
-                    <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '1rem' }}>
+                    <div className="form-row-2">
                       <div>
                         <label style={labelStyle}>Budget Range *</label>
                         <select name="budgetRange" value={formData.budgetRange} onChange={handleChange} required style={inputStyle} {...focusHandlers}>

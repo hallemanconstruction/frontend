@@ -140,7 +140,7 @@ export default async function ServicePage({ params }: PageProps) {
         <section className="section-padding">
           <div className="container">
             <div style={{ maxWidth: '960px', margin: '0 auto' }}>
-              <div style={{ display: 'grid', gridTemplateColumns: '1fr 300px', gap: '3rem', alignItems: 'start' }}>
+              <div className="service-detail-grid">
                 <div>
                   <h2 style={{ fontFamily: 'var(--font-barlow-condensed)', fontWeight: 900, fontSize: '2rem', textTransform: 'uppercase', letterSpacing: '0.03em', color: '#0f1923', marginBottom: '1.25rem', lineHeight: 1.05 }}>
                     {page.service} in {page.city}

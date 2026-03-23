@@ -49,7 +49,7 @@ export default function About() {
         {/* Our Story */}
         <section className="section-padding">
           <div className="container">
-            <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '5rem', alignItems: 'center', maxWidth: '1100px', margin: '0 auto' }}>
+            <div className="two-col-text-grid">
               <div>
                 <p className="why-section-eyebrow">Our Story</p>
                 <h2 style={{ fontFamily: 'var(--font-barlow-condensed)', fontWeight: 900, fontSize: 'clamp(2rem, 3.5vw, 3rem)', textTransform: 'uppercase', letterSpacing: '0.03em', color: '#0f1923', lineHeight: 1.05, marginBottom: '1.25rem' }}>

@@ -1519,6 +1519,40 @@ body {
 }
 
 /* =========================================
+   RESPONSIVE LAYOUT GRIDS
+   ========================================= */
+.two-col-text-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 5rem;
+  align-items: center;
+  max-width: 1100px;
+  margin: 0 auto;
+}
+
+.contact-layout-grid {
+  display: grid;
+  grid-template-columns: 1fr 1.4fr;
+  gap: 5rem;
+  align-items: start;
+  max-width: 1100px;
+  margin: 0 auto;
+}
+
+.service-detail-grid {
+  display: grid;
+  grid-template-columns: 1fr 300px;
+  gap: 3rem;
+  align-items: start;
+}
+
+.form-row-2 {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+}
+
+/* =========================================
    RESPONSIVE
    ========================================= */
 @media (max-width: 1024px) {
@@ -1528,24 +1562,43 @@ body {
 }
 
 @media (max-width: 768px) {
+  /* --- Header --- */
   .nav {
     display: none;
   }
 
   .mobile-menu-toggle {
     display: flex;
+    padding: 8px;
+    min-width: 44px;
+    min-height: 44px;
+    justify-content: center;
+    align-items: center;
+  }
+
+  .header-content {
+    gap: 0.75rem;
   }
 
   .header-cta .btn-estimate {
     display: none;
   }
 
+  .logo h1 {
+    font-size: 1.2rem;
+  }
+
+  /* --- Hero --- */
   .hero {
-    padding: 5rem 0 4rem;
+    padding: 4rem 0 3rem;
   }
 
   .hero-title {
-    font-size: 3rem;
+    font-size: 2.75rem;
+  }
+
+  .hero-subtitle {
+    font-size: 1.15rem;
   }
 
   .hero-cta {
@@ -1557,11 +1610,68 @@ body {
     gap: 1.5rem;
   }
 
-  .why-choose-content {
-    grid-template-columns: 1fr;
-    gap: 3rem;
+  /* --- Sections --- */
+  .section-padding {
+    padding: 3rem 0;
   }
 
+  .page-hero {
+    padding: 2.5rem 0 2rem;
+  }
+
+  .services {
+    padding: 3.5rem 0;
+  }
+
+  .why-choose {
+    padding: 3.5rem 0;
+  }
+
+  .featured-gallery {
+    padding: 3.5rem 0;
+  }
+
+  .service-areas {
+    padding: 3.5rem 0;
+  }
+
+  .cta-section {
+    padding: 3.5rem 0;
+  }
+
+  .footer {
+    padding: 3rem 0 1.5rem;
+  }
+
+  .section-header {
+    margin-bottom: 2.5rem;
+  }
+
+  /* --- Content grids --- */
+  .why-choose-content {
+    grid-template-columns: 1fr;
+    gap: 2.5rem;
+  }
+
+  .two-col-text-grid {
+    grid-template-columns: 1fr;
+    gap: 2.5rem;
+  }
+
+  .contact-layout-grid {
+    grid-template-columns: 1fr;
+    gap: 2.5rem;
+  }
+
+  .service-detail-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .features-sidebar {
+    position: static;
+  }
+
+  /* --- Gallery --- */
   .gallery-grid {
     grid-template-columns: 1fr;
   }
@@ -1574,6 +1684,11 @@ body {
     min-height: 240px;
   }
 
+  .gallery-page-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  /* --- Footer --- */
   .footer-content {
     grid-template-columns: 1fr 1fr;
     gap: 2rem;
@@ -1585,9 +1700,16 @@ body {
     text-align: center;
   }
 
+  /* --- CTA --- */
   .cta-buttons {
     flex-direction: column;
     align-items: center;
+  }
+
+  .btn-cta-white,
+  .btn-phone-large {
+    width: 100%;
+    text-align: center;
   }
 }
 
@@ -1596,16 +1718,84 @@ body {
     padding: 0 1.25rem;
   }
 
-  .footer-content {
-    grid-template-columns: 1fr;
+  /* --- Header --- */
+  .logo h1 {
+    font-size: 1rem;
+    letter-spacing: 0.02em;
   }
 
-  .services-grid {
-    grid-template-columns: 1fr;
+  .header-cta .btn-phone {
+    font-size: 0.9rem;
+  }
+
+  /* --- Hero --- */
+  .hero {
+    padding: 3rem 0 2.5rem;
+  }
+
+  .hero-title {
+    font-size: 2.25rem;
+  }
+
+  .hero-subtitle {
+    font-size: 1rem;
+    margin-bottom: 2rem;
   }
 
   .hero-trust {
     flex-direction: column;
     gap: 1rem;
+  }
+
+  /* --- Sections --- */
+  .section-padding {
+    padding: 2.5rem 0;
+  }
+
+  .page-hero {
+    padding: 2rem 0 1.75rem;
+  }
+
+  .services,
+  .why-choose,
+  .featured-gallery,
+  .service-areas,
+  .cta-section {
+    padding: 3rem 0;
+  }
+
+  .section-header {
+    margin-bottom: 2rem;
+  }
+
+  /* --- Content grids --- */
+  .two-col-text-grid {
+    gap: 2rem;
+  }
+
+  .form-row-2 {
+    grid-template-columns: 1fr;
+  }
+
+  /* --- Gallery --- */
+  .gallery-page-grid {
+    grid-template-columns: 1fr;
+  }
+
+  /* --- Footer --- */
+  .footer-content {
+    grid-template-columns: 1fr;
+  }
+
+  /* --- Services --- */
+  .services-grid {
+    grid-template-columns: 1fr;
+  }
+
+  /* --- Mobile menu --- */
+  .mobile-menu a,
+  .mobile-menu button {
+    padding: 0.75rem 0;
+    font-size: 1.1rem;
   }
 }
