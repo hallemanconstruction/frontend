@@ -504,7 +504,7 @@ export default function TileBrickMasonryEugene() {
                   <td>High (with sealing)</td>
                 </tr>
                 <tr>
-                  <td><strong>Cost (Eugene market)</strong></td>
+                  <td><strong>Cost (Eugene Market)</strong></td>
                   <td>$$–$$$</td>
                   <td>$$</td>
                   <td>$$$</td>
