@@ -1,3 +1,5 @@
+import Footer from "@/app/components/Footer";
+import Header from "@/app/components/Header";
 import type { Metadata } from "next";
 import Link from "next/link";
 
@@ -203,6 +205,8 @@ function ServiceGrid() {
   ];
 
   return (
+    <div>
+      <Header />
     <div className="service-grid">
       {services.map((s) => (
         <div key={s.title} className="service-card-grid">
@@ -211,6 +215,7 @@ function ServiceGrid() {
           <p>{s.desc}</p>
         </div>
       ))}
+    </div>
     </div>
   );
 }
@@ -1207,6 +1212,7 @@ export default function TileBrickMasonryEugene() {
           .guide-cta h2 { font-size: 22px; }
         }
       `}</style>
+      <Footer />
     </>
   );
 }
