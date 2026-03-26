@@ -61,6 +61,7 @@ export default function Header({ onOpenEstimator }: HeaderProps) {
                 <li><Link href="/services" onClick={() => setMobileMenuOpen(false)}>Services</Link></li>
                 <li><Link href="/gallery" onClick={() => setMobileMenuOpen(false)}>Gallery</Link></li>
                 <li><Link href="/about" onClick={() => setMobileMenuOpen(false)}>About</Link></li>
+                <li><Link href="/about" onClick={() => setMobileMenuOpen(false)}>Guides</Link></li>
                 <li><Link href="/contact" onClick={() => setMobileMenuOpen(false)}>Contact</Link></li>
                 <li><a href="tel:5415254133" className="btn-phone">(541) 525-4133</a></li>
                 <li>
