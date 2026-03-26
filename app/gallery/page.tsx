@@ -14,7 +14,7 @@ const PROJECTS = [
   { label: 'Bathroom Renovation', sub: 'Shower Remodel · Veneta', photo: '/bathroom.jpg' },
   { label: 'Deck Construction', sub: 'Deck · Eugene', photo: null },
   { label: 'Fence Installation', sub: 'Privacy Fence · Coburg', photo: null },
-  { label: 'Patio Cover', sub: 'Covered Patio · Eugene', photo: null },
+  { label: 'Patio Cover', sub: 'Patio · Eugene', photo: null },
 ]
 
 export default function Gallery() {
