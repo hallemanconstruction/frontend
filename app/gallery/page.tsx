@@ -12,7 +12,7 @@ const PROJECTS = [
   { label: 'Tile Installation', sub: 'Kitchen Backsplash · Eugene', photo: '/tile.jpg' },
   { label: 'Kitchen Remodeling', sub: 'Complete Renovation · Cottage Grove', photo: '/kitchen.jpg' },
   { label: 'Bathroom Renovation', sub: 'Shower Remodel · Veneta', photo: '/bathroom.jpg' },
-  { label: 'Deck Construction', sub: 'Cedar Deck · Eugene', photo: null },
+  { label: 'Deck Construction', sub: 'Deck · Eugene', photo: null },
   { label: 'Fence Installation', sub: 'Privacy Fence · Coburg', photo: null },
   { label: 'Patio Cover', sub: 'Covered Patio · Eugene', photo: null },
 ]
