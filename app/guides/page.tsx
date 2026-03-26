@@ -50,6 +50,12 @@ export default function GuidesHome() {
                     'Everything you need to know about tile installation, materials, pricing, and mistakes to avoid.',
                   href: '/guides/tile-brick-masonry-eugene-oregon',
                 },
+                {
+                 title: 'Flagstone & Brick Walkway Installation Guide',
+                 description:
+                   'Complete 2026 guide to flagstone and brick walkway installation in Eugene, Oregon — costs, materials, drainage tips, and what to expect.',
+                 href: '/guides/flagstone-brick-walkways-eugene',
+}
               
               ].map((guide) => (
                 <Link
