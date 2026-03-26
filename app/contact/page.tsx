@@ -123,7 +123,7 @@ export default function Contact() {
                   </div>
                   <div className="contact-info-item">
                     <h3>Email</h3>
-                    <a href="mailto:info@hallemanconstructionllc.com">info@hallemanconstructionllc.com</a>
+                    <a href="mailto:hallemanconstruction@gmail.com">hallemanconstruction@gmail.com</a>
                   </div>
                   <div className="contact-info-item">
                     <h3>Service Areas</h3>

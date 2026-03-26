@@ -76,7 +76,7 @@ const localBusinessSchema = {
     "Licensed Oregon CCB contractor serving Eugene and Lane County. Specializing in tile installation, bathroom remodels, kitchen remodels, decks, and outdoor masonry work.",
   url: "https://www.hallemanconstruction.com",
   telephone: "(541) 525-4133",
-  email: "info@hallemanconstructionllc.com",
+  email: "hallemanconstruction@gmail.com",
   address: {
     "@type": "PostalAddress",
     addressLocality: "Eugene",

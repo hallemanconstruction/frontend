@@ -107,49 +107,86 @@ export default function HomeContent() {
           </div>
         </section>
 
-        {/* Gallery */}
-        <section className="featured-gallery" id="gallery">
-          <div className="container">
-            <div className="section-header">
-              <p className="section-eyebrow">Our Work</p>
-              <h2>Recent Projects</h2>
-              <p>See the quality and craftsmanship we bring to every project</p>
-            </div>
-            <div className="gallery-grid">
-              <div className="gallery-item">
-                <div className="gallery-image-placeholder">Project Photo</div>
-                <div className="gallery-info">
-                  <h4>Kitchen Remodel</h4>
-                  <p>Eugene, OR</p>
-                </div>
-              </div>
-              <div className="gallery-item">
-                <div className="gallery-image-placeholder">Project Photo</div>
-                <div className="gallery-info">
-                  <h4>Bathroom Renovation</h4>
-                  <p>Cottage Grove, OR</p>
-                </div>
-              </div>
-              <div className="gallery-item">
-                <div className="gallery-image-placeholder">Project Photo</div>
-                <div className="gallery-info">
-                  <h4>Custom Deck</h4>
-                  <p>Veneta, OR</p>
-                </div>
-              </div>
-              <div className="gallery-item">
-                <div className="gallery-image-placeholder">Project Photo</div>
-                <div className="gallery-info">
-                  <h4>Tile Installation</h4>
-                  <p>Coburg, OR</p>
-                </div>
-              </div>
-            </div>
-            <div className="gallery-cta">
-              <Link href="/gallery" className="btn-secondary">View Full Gallery</Link>
-            </div>
-          </div>
-        </section>
+      {/* Gallery */}
+<section className="featured-gallery" id="gallery">
+  <div className="container">
+    <div className="section-header">
+      <p className="section-eyebrow">Our Work</p>
+      <h2>Recent Projects</h2>
+      <p>See the quality and craftsmanship we bring to every project</p>
+    </div>
+
+    <div className="gallery-grid">
+      <div className="gallery-item">
+        <div className="gallery-image">
+          <Image
+            src="/kitchen.jpg"
+            alt="Kitchen remodel in Eugene, Oregon"
+            width={600}
+            height={450}
+            style={{ objectFit: 'cover', width: '100%', height: '100%' }}
+          />
+        </div>
+        <div className="gallery-info">
+          <h4>Kitchen Remodel</h4>
+          <p>Eugene, OR</p>
+        </div>
+      </div>
+
+      <div className="gallery-item">
+        <div className="gallery-image">
+          <Image
+            src="bathroom.jpg"
+            alt="Bathroom renovation in Cottage Grove, Oregon"
+            width={600}
+            height={450}
+            style={{ objectFit: 'cover', width: '100%', height: '100%' }}
+          />
+        </div>
+        <div className="gallery-info">
+          <h4>Bathroom Renovation</h4>
+          <p>Cottage Grove, OR</p>
+        </div>
+      </div>
+
+      <div className="gallery-item">
+        <div className="gallery-image">
+          <Image
+            src="/homerenovation.jpg"
+            alt="Custom home renovation project in Veneta, Oregon"
+            width={600}
+            height={450}
+            style={{ objectFit: 'cover', width: '100%', height: '100%' }}
+          />
+        </div>
+        <div className="gallery-info">
+          <h4>Home Renovation</h4>
+          <p>Veneta, OR</p>
+        </div>
+      </div>
+
+      <div className="gallery-item">
+        <div className="gallery-image">
+          <Image
+            src="/tile.jpg"
+            alt="Tile installation project in Coburg, Oregon"
+            width={600}
+            height={450}
+            style={{ objectFit: 'cover', width: '100%', height: '100%' }}
+          />
+        </div>
+        <div className="gallery-info">
+          <h4>Tile Installation</h4>
+          <p>Coburg, OR</p>
+        </div>
+      </div>
+    </div>
+
+    <div className="gallery-cta">
+      <Link href="/gallery" className="btn-secondary">View Full Gallery</Link>
+    </div>
+  </div>
+</section>
 
         {/* Service Areas */}
         <section className="service-areas">

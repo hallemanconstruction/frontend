@@ -69,7 +69,7 @@ export default function PrivacyPolicy() {
                 </p>
                 <p>
                   <strong>Email:</strong>{' '}
-                  <a href="mailto:info@hallemanconstructionllc.com">info@hallemanconstructionllc.com</a>
+                  <a href="mailto:hallemanconstruction@gmail.com">hallemanconstruction@gmail.com</a>
                 </p>
               </div>
             </div>

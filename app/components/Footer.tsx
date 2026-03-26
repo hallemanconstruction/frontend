@@ -38,7 +38,7 @@ export default function Footer() {
             <h4>Contact</h4>
             <ul>
               <li><a href="tel:5415254133">(541) 525-4133</a></li>
-              <li><a href="mailto:info@hallemanconstructionllc.com">info@hallemanconstructionllc.com</a></li>
+              <li><a href="mailto:hallemanconstruction@gmail.com">hallemanconstruction@gmail.com</a></li>
             </ul>
           </div>
         </div>
