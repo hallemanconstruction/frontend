@@ -50,36 +50,7 @@ export default function GuidesHome() {
                     'Everything you need to know about tile installation, materials, pricing, and mistakes to avoid.',
                   href: '/guides/tile-brick-masonry-eugene-oregon',
                 },
-                {
-                  title: 'Kitchen Remodeling Guide',
-                  description:
-                    'Plan your kitchen remodel the right way — layout, cabinets, budget, and timelines.',
-                  href: '/guides/kitchen-remodeling-eugene-oregon',
-                },
-                {
-                  title: 'Bathroom Renovation Guide',
-                  description:
-                    'Showers, tile, waterproofing, and full bathroom remodel breakdowns.',
-                  href: '/guides/bathroom-renovation-eugene-oregon',
-                },
-                {
-                  title: 'Deck Building Guide',
-                  description:
-                    'Materials, costs, permits, and how to build a deck that actually lasts in Oregon weather.',
-                  href: '/guides/deck-building-eugene-oregon',
-                },
-                {
-                  title: 'Fence Installation Guide',
-                  description:
-                    'Privacy fences, materials, cost expectations, and property line considerations.',
-                  href: '/guides/fence-installation-eugene-oregon',
-                },
-                {
-                  title: 'Patio Cover Guide',
-                  description:
-                    'Types of patio covers, structural considerations, and design options.',
-                  href: '/guides/patio-covers-eugene-oregon',
-                },
+              
               ].map((guide) => (
                 <Link
                   key={guide.title}
