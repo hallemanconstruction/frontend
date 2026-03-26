@@ -9,8 +9,8 @@ export const metadata = {
 }
 
 const PROJECTS = [
-  { label: 'Tile Installation', sub: 'Kitchen Backsplash · Eugene', photo: null },
-  { label: 'Kitchen Remodeling', sub: 'Complete Renovation · Cottage Grove', photo: null },
+  { label: 'Tile Installation', sub: 'Kitchen Backsplash · Eugene', photo: '/tile.jpg' },
+  { label: 'Kitchen Remodeling', sub: 'Complete Renovation · Cottage Grove', photo: '/kitchen.jpg' },
   { label: 'Bathroom Renovation', sub: 'Shower Remodel · Veneta', photo: '/bathroom.jpg' },
   { label: 'Deck Construction', sub: 'Cedar Deck · Eugene', photo: null },
   { label: 'Fence Installation', sub: 'Privacy Fence · Coburg', photo: null },

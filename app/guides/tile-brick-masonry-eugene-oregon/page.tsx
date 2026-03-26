@@ -206,7 +206,7 @@ function ServiceGrid() {
 
   return (
     <div>
-      <Header />
+      
     <div className="service-grid">
       {services.map((s) => (
         <div key={s.title} className="service-card-grid">
