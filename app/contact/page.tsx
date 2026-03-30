@@ -150,7 +150,7 @@ export default function Contact() {
                         Request Received!
                       </h3>
                     </div>
-                    <p style={{ color: '#6b7280', fontSize: '0.9rem' }}>We&apos;ve received your request and will contact you within 24 hours.</p>
+                    <p style={{ color: '#6b7280', fontSize: '0.9rem' }}>We&apos;ve received your request and will contact you soon.</p>
                   </div>
                 ) : (
                   <form onSubmit={handleSubmit} style={{ display: 'flex', flexDirection: 'column', gap: '1.25rem' }}>
