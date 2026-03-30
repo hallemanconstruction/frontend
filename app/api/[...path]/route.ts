@@ -2,16 +2,18 @@ import { type NextRequest, NextResponse } from 'next/server'
 
 const BACKEND_URL = 'http://petersuz-001-site1.ltempurl.com/api'
 
-async function proxyRequest(request: NextRequest, params: { path: string[] }) {
-  const { path } = await params
-  const targetUrl = `${BACKEND_URL}/${path.join('/')}`
+async function proxyRequest(request: NextRequest, resolvedParams: { path: string[] }) {
+  const targetUrl = `${BACKEND_URL}/${resolvedParams.path.join('/')}`
 
-  // Forward query string
   const { search } = new URL(request.url)
   const fullTarget = search ? `${targetUrl}${search}` : targetUrl
 
-  const headers = new Headers(request.headers)
-  headers.delete('host')
+  const forwardHeaders = new Headers()
+  request.headers.forEach((value, key) => {
+    if (key.toLowerCase() !== 'host') {
+      forwardHeaders.set(key, value)
+    }
+  })
 
   let body: BodyInit | null = null
   if (request.method !== 'GET' && request.method !== 'HEAD') {
@@ -20,18 +22,23 @@ async function proxyRequest(request: NextRequest, params: { path: string[] }) {
 
   const backendResponse = await fetch(fullTarget, {
     method: request.method,
-    headers,
+    headers: forwardHeaders,
     body,
   })
 
-  // Copy response headers, stripping WWW-Authenticate so the browser
-  // never shows its native Basic Auth dialog
-  const responseHeaders = new Headers(backendResponse.headers)
-  responseHeaders.delete('www-authenticate')
+  const responseBody = await backendResponse.arrayBuffer()
 
-  return new NextResponse(backendResponse.body, {
+  // Rebuild headers by iteration — explicitly skip www-authenticate
+  // so the browser never triggers its native Basic Auth dialog
+  const responseHeaders = new Headers()
+  backendResponse.headers.forEach((value, key) => {
+    if (key.toLowerCase() !== 'www-authenticate') {
+      responseHeaders.set(key, value)
+    }
+  })
+
+  return new NextResponse(responseBody, {
     status: backendResponse.status,
-    statusText: backendResponse.statusText,
     headers: responseHeaders,
   })
 }
