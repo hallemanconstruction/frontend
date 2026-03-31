@@ -92,17 +92,6 @@ export default function HomeContent() {
                   <p>From small updates to complete remodels, we&apos;ve transformed hundreds of homes across Lane County.</p>
                 </div>
               </div>
-              <div className="why-choose-image">
-                <div className="image-placeholder">
-                  <Image
-                    src="/hallemanfamily.jpg"
-                    alt="The Halleman family — your local Eugene remodeling team"
-                    width={500}
-                    height={375}
-                    style={{ objectFit: 'cover', width: '100%', height: '100%' }}
-                  />
-                </div>
-              </div>
             </div>
           </div>
         </section>

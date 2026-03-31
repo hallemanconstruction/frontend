@@ -65,15 +65,7 @@ export default function About() {
                   From a single tile backsplash to a full kitchen gut, every project gets the same attention to detail. No cutting corners. No substandard materials. Just quality work you&apos;ll be proud of for years to come.
                 </p>
               </div>
-              <div className="image-placeholder">
-                <Image
-                  src="/hallemanfamily.jpg"
-                  alt="The Halleman family — your local Eugene remodeling team"
-                  width={500}
-                  height={375}
-                  style={{ objectFit: 'cover', width: '100%', height: '100%' }}
-                />
-              </div>
+              
             </div>
           </div>
         </section>
