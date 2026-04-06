@@ -68,114 +68,108 @@ export default function HomeContent() {
         {/* Why Choose Us */}
         <section className="why-choose" id="about">
           <div className="container">
-            <div className="why-choose-content">
-              <div className="why-choose-text">
-                <p className="why-section-eyebrow">Why Halleman</p>
-                <h2>Eugene&apos;s Go-To Remodeling Team</h2>
-                <p className="why-intro">
-                  We&apos;re a family of four living right here in Eugene — we build for our neighbors the same way we&apos;d build for ourselves.
-                </p>
-                <div className="feature">
-                  <h3>ServiceMaster Professional Background</h3>
-                  <p>Josh Halleman brings professional training and expertise from ServiceMaster, ensuring top-quality workmanship on every project.</p>
-                </div>
-                <div className="feature">
-                  <h3>Local Eugene Family Business</h3>
-                  <p>We understand Lane County homes and building requirements. No out-of-town crews, no surprises.</p>
-                </div>
-                <div className="feature">
-                  <h3>Licensed, Bonded &amp; Insured</h3>
-                  <p>Full Oregon licensing and insurance protection for your complete peace of mind.</p>
-                </div>
-                <div className="feature">
-                  <h3>15+ Years of Experience</h3>
-                  <p>From small updates to complete remodels, we&apos;ve transformed hundreds of homes across Lane County.</p>
-                </div>
+            <div style={{ maxWidth: '1160px' }}>
+              <p className="why-section-eyebrow">Why Halleman</p>
+              <h2>Eugene&apos;s Go-To Remodeling Team</h2>
+              <p className="why-intro">
+                We&apos;re a family of four living right here in Eugene — we build for our neighbors the same way we&apos;d build for ourselves.
+              </p>
+              <div className="feature">
+                <h3>ServiceMaster Professional Background</h3>
+                <p>Josh Halleman brings professional training and expertise from ServiceMaster, ensuring top-quality workmanship on every project.</p>
+              </div>
+              <div className="feature">
+                <h3>Local Eugene Family Business</h3>
+                <p>We understand Lane County homes and building requirements. No out-of-town crews, no surprises.</p>
+              </div>
+              <div className="feature">
+                <h3>Licensed, Bonded &amp; Insured</h3>
+                <p>Full Oregon licensing and insurance protection for your complete peace of mind.</p>
+              </div>
+              <div className="feature">
+                <h3>15+ Years of Experience</h3>
+                <p>From small updates to complete remodels, we&apos;ve transformed hundreds of homes across Lane County.</p>
               </div>
             </div>
           </div>
         </section>
 
-      {/* Gallery */}
-<section className="featured-gallery" id="gallery">
-  <div className="container">
-    <div className="section-header">
-      <p className="section-eyebrow">Our Work</p>
-      <h2>Recent Projects</h2>
-      <p>See the quality and craftsmanship we bring to every project</p>
-    </div>
+        {/* Gallery */}
+        <section className="featured-gallery" id="gallery">
+          <div className="container">
+            <div className="section-header">
+              <p className="section-eyebrow">Our Work</p>
+              <h2>Recent Projects</h2>
+              <p>See the quality and craftsmanship we bring to every project</p>
+            </div>
 
-    <div className="gallery-grid">
-      <div className="gallery-item">
-        <div className="gallery-image">
-          <Image
-            src="/kitchen.jpg"
-            alt="Kitchen remodel in Eugene, Oregon"
-            width={600}
-            height={450}
-            style={{ objectFit: 'cover', width: '100%', height: '100%' }}
-          />
-        </div>
-        <div className="gallery-info">
-          <h4>Kitchen Remodel</h4>
-          <p>Eugene, OR</p>
-        </div>
-      </div>
+            <div className="gallery-grid">
+              <div className="gallery-item">
+                <div className="gallery-image" style={{ position: 'relative', width: '100%', height: '260px', overflow: 'hidden' }}>
+                  <Image
+                    src="/kitchen.jpg"
+                    alt="Kitchen remodel in Eugene, Oregon"
+                    fill
+                    style={{ objectFit: 'cover' }}
+                  />
+                </div>
+                <div className="gallery-info">
+                  <h4>Kitchen Remodel</h4>
+                  <p>Eugene, OR</p>
+                </div>
+              </div>
 
-      <div className="gallery-item">
-        <div className="gallery-image">
-          <Image
-            src="bathroom.jpg"
-            alt="Bathroom renovation in Cottage Grove, Oregon"
-            width={600}
-            height={450}
-            style={{ objectFit: 'cover', width: '100%', height: '100%' }}
-          />
-        </div>
-        <div className="gallery-info">
-          <h4>Bathroom Renovation</h4>
-          <p>Cottage Grove, OR</p>
-        </div>
-      </div>
+              <div className="gallery-item">
+                <div className="gallery-image" style={{ position: 'relative', width: '100%', height: '260px', overflow: 'hidden' }}>
+                  <Image
+                    src="/bathroom.jpg"
+                    alt="Bathroom renovation in Cottage Grove, Oregon"
+                    fill
+                    style={{ objectFit: 'cover' }}
+                  />
+                </div>
+                <div className="gallery-info">
+                  <h4>Bathroom Renovation</h4>
+                  <p>Cottage Grove, OR</p>
+                </div>
+              </div>
 
-      <div className="gallery-item">
-        <div className="gallery-image">
-          <Image
-            src="/homerenovation.jpg"
-            alt="Custom home renovation project in Veneta, Oregon"
-            width={600}
-            height={450}
-            style={{ objectFit: 'cover', width: '100%', height: '100%' }}
-          />
-        </div>
-        <div className="gallery-info">
-          <h4>Home Renovation</h4>
-          <p>Veneta, OR</p>
-        </div>
-      </div>
+              <div className="gallery-item">
+                <div className="gallery-image" style={{ position: 'relative', width: '100%', height: '260px', overflow: 'hidden' }}>
+                  <Image
+                    src="/homerenovation.jpg"
+                    alt="Custom home renovation project in Veneta, Oregon"
+                    fill
+                    style={{ objectFit: 'cover' }}
+                  />
+                </div>
+                <div className="gallery-info">
+                  <h4>Home Renovation</h4>
+                  <p>Veneta, OR</p>
+                </div>
+              </div>
 
-      <div className="gallery-item">
-        <div className="gallery-image">
-          <Image
-            src="/tile.jpg"
-            alt="Tile installation project in Coburg, Oregon"
-            width={600}
-            height={450}
-            style={{ objectFit: 'cover', width: '100%', height: '100%' }}
-          />
-        </div>
-        <div className="gallery-info">
-          <h4>Tile Installation</h4>
-          <p>Coburg, OR</p>
-        </div>
-      </div>
-    </div>
+              <div className="gallery-item">
+                <div className="gallery-image" style={{ position: 'relative', width: '100%', height: '260px', overflow: 'hidden' }}>
+                  <Image
+                    src="/tile.jpg"
+                    alt="Tile installation project in Coburg, Oregon"
+                    fill
+                    style={{ objectFit: 'cover' }}
+                  />
+                </div>
+                <div className="gallery-info">
+                  <h4>Tile Installation</h4>
+                  <p>Coburg, OR</p>
+                </div>
+              </div>
+            </div>
 
-    <div className="gallery-cta">
-      <Link href="/gallery" className="btn-secondary">View Full Gallery</Link>
-    </div>
-  </div>
-</section>
+            <div className="gallery-cta">
+              <Link href="/gallery" className="btn-secondary">View Full Gallery</Link>
+            </div>
+          </div>
+        </section>
 
         {/* Service Areas */}
         <section className="service-areas">

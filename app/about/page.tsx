@@ -49,23 +49,20 @@ export default function About() {
         {/* Our Story */}
         <section className="section-padding">
           <div className="container">
-            <div className="two-col-text-grid">
-              <div>
-                <p className="why-section-eyebrow">Our Story</p>
-                <h2 style={{ fontFamily: 'var(--font-barlow-condensed)', fontWeight: 900, fontSize: 'clamp(2rem, 3.5vw, 3rem)', textTransform: 'uppercase', letterSpacing: '0.03em', color: '#0f1923', lineHeight: 1.05, marginBottom: '1.25rem' }}>
-                  Built on Craftsmanship &amp; Community
-                </h2>
-                <p style={{ color: '#6b7280', lineHeight: 1.8, marginBottom: '1.25rem', fontSize: '0.98rem' }}>
-                  Josh Halleman founded Halleman Construction LLC after years of professional training and field experience with ServiceMaster — one of the most respected names in restoration and remodeling. That foundation shaped a no-shortcuts approach to every project we take on.
-                </p>
-                <p style={{ color: '#6b7280', lineHeight: 1.8, marginBottom: '1.25rem', fontSize: '0.98rem' }}>
-                  We&apos;re a family of four living right here in Eugene. We&apos;re your neighbors, and we build for you the same way we&apos;d build for ourselves — with care, precision, and a commitment to doing it right the first time.
-                </p>
-                <p style={{ color: '#6b7280', lineHeight: 1.8, fontSize: '0.98rem' }}>
-                  From a single tile backsplash to a full kitchen gut, every project gets the same attention to detail. No cutting corners. No substandard materials. Just quality work you&apos;ll be proud of for years to come.
-                </p>
-              </div>
-              
+            <div style={{ maxWidth: '760px' }}>
+              <p className="why-section-eyebrow">Our Story</p>
+              <h2 style={{ fontFamily: 'var(--font-barlow-condensed)', fontWeight: 900, fontSize: 'clamp(2rem, 3.5vw, 3rem)', textTransform: 'uppercase', letterSpacing: '0.03em', color: '#0f1923', lineHeight: 1.05, marginBottom: '1.25rem' }}>
+                Built on Craftsmanship &amp; Community
+              </h2>
+              <p style={{ color: '#6b7280', lineHeight: 1.8, marginBottom: '1.25rem', fontSize: '0.98rem' }}>
+                Josh Halleman founded Halleman Construction LLC after years of professional training and field experience with ServiceMaster — one of the most respected names in restoration and remodeling. That foundation shaped a no-shortcuts approach to every project we take on.
+              </p>
+              <p style={{ color: '#6b7280', lineHeight: 1.8, marginBottom: '1.25rem', fontSize: '0.98rem' }}>
+                We&apos;re a family of four living right here in Eugene. We&apos;re your neighbors, and we build for you the same way we&apos;d build for ourselves — with care, precision, and a commitment to doing it right the first time.
+              </p>
+              <p style={{ color: '#6b7280', lineHeight: 1.8, fontSize: '0.98rem' }}>
+                From a single tile backsplash to a full kitchen gut, every project gets the same attention to detail. No cutting corners. No substandard materials. Just quality work you&apos;ll be proud of for years to come.
+              </p>
             </div>
           </div>
         </section>
