@@ -1800,3 +1800,696 @@ body {
     font-size: 1.1rem;
   }
 }
+
+/* =========================================
+   CLIENT PORTAL
+   ========================================= */
+
+/* Shell layout */
+.portal-shell {
+  display: flex;
+  min-height: 100vh;
+  background: var(--dark);
+}
+
+.portal-sidebar {
+  width: 240px;
+  flex-shrink: 0;
+  background: var(--dark-2);
+  border-right: 1px solid rgba(255,255,255,0.08);
+  display: flex;
+  flex-direction: column;
+  padding: 1.5rem 0;
+  position: fixed;
+  top: 0;
+  left: 0;
+  height: 100vh;
+  z-index: 100;
+}
+
+.portal-logo {
+  padding: 0 1.5rem 1.5rem;
+  border-bottom: 1px solid rgba(255,255,255,0.08);
+}
+
+.portal-logo-text {
+  font-family: var(--font-display);
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  color: var(--orange);
+}
+
+.portal-nav {
+  flex: 1;
+  padding: 1.5rem 0;
+}
+
+.portal-nav-link {
+  display: block;
+  padding: 0.75rem 1.5rem;
+  color: rgba(255,255,255,0.65);
+  text-decoration: none;
+  font-size: 0.9rem;
+  transition: all 0.15s ease;
+  border-left: 3px solid transparent;
+}
+
+.portal-nav-link:hover {
+  color: white;
+  background: rgba(255,255,255,0.05);
+}
+
+.portal-nav-link.active {
+  color: white;
+  background: rgba(212,102,42,0.15);
+  border-left-color: var(--orange);
+}
+
+.portal-sidebar-footer {
+  padding: 1.5rem;
+  border-top: 1px solid rgba(255,255,255,0.08);
+}
+
+.portal-user-name {
+  font-weight: 600;
+  color: white;
+  font-size: 0.9rem;
+  margin-bottom: 0.2rem;
+}
+
+.portal-user-email {
+  font-size: 0.78rem;
+  color: rgba(255,255,255,0.45);
+  margin-bottom: 1rem;
+  word-break: break-all;
+}
+
+.portal-logout-btn {
+  background: none;
+  border: 1px solid rgba(255,255,255,0.2);
+  color: rgba(255,255,255,0.65);
+  padding: 0.4rem 0.9rem;
+  border-radius: var(--radius);
+  font-size: 0.8rem;
+  cursor: pointer;
+  transition: all 0.15s ease;
+  width: 100%;
+}
+
+.portal-logout-btn:hover {
+  background: rgba(255,255,255,0.08);
+  color: white;
+}
+
+.portal-main {
+  margin-left: 240px;
+  flex: 1;
+  min-height: 100vh;
+}
+
+/* Page base */
+.portal-page {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 2.5rem 2rem;
+}
+
+.portal-page-header {
+  margin-bottom: 2rem;
+}
+
+.portal-page-title {
+  font-family: var(--font-display);
+  font-size: 2rem;
+  font-weight: 700;
+  color: white;
+  letter-spacing: 0.02em;
+}
+
+.portal-page-subtitle {
+  color: rgba(255,255,255,0.5);
+  margin-top: 0.4rem;
+  font-size: 0.95rem;
+}
+
+.portal-back-link {
+  color: var(--orange);
+  text-decoration: none;
+  font-size: 0.85rem;
+  display: inline-block;
+  margin-bottom: 0.75rem;
+}
+
+.portal-loading {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 60vh;
+  color: rgba(255,255,255,0.4);
+}
+
+.portal-empty {
+  text-align: center;
+  color: rgba(255,255,255,0.35);
+  padding: 3rem;
+  font-size: 0.95rem;
+}
+
+/* Cards */
+.portal-card {
+  background: var(--dark-2);
+  border: 1px solid rgba(255,255,255,0.08);
+  border-radius: var(--radius-lg);
+  padding: 1.5rem;
+}
+
+.portal-card-label {
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  color: rgba(255,255,255,0.4);
+  text-transform: uppercase;
+  margin-bottom: 0.5rem;
+}
+
+.portal-card-value {
+  font-family: var(--font-display);
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: white;
+  margin-bottom: 0.4rem;
+}
+
+.portal-card-meta {
+  font-size: 0.8rem;
+  color: rgba(255,255,255,0.45);
+  margin-bottom: 1rem;
+}
+
+.portal-card-empty {
+  color: rgba(255,255,255,0.3);
+  font-size: 0.9rem;
+  margin-top: 0.5rem;
+}
+
+.portal-card-link {
+  color: var(--orange);
+  text-decoration: none;
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
+.portal-card-link:hover { text-decoration: underline; }
+
+/* Dashboard grid */
+.portal-dashboard-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.25rem;
+  margin-bottom: 2.5rem;
+}
+
+/* Section */
+.portal-section { margin-top: 2rem; }
+
+.portal-section-title {
+  font-family: var(--font-display);
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: white;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  margin-bottom: 1rem;
+  border-bottom: 1px solid rgba(255,255,255,0.08);
+  padding-bottom: 0.5rem;
+}
+
+/* Project list rows (dashboard) */
+.portal-project-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.portal-project-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: var(--dark-2);
+  border: 1px solid rgba(255,255,255,0.08);
+  border-radius: var(--radius);
+  padding: 1rem 1.25rem;
+  text-decoration: none;
+  transition: border-color 0.15s;
+}
+
+.portal-project-row:hover { border-color: var(--orange); }
+
+.portal-project-name {
+  font-weight: 600;
+  color: white;
+  font-size: 0.9rem;
+}
+
+.portal-project-address {
+  font-size: 0.8rem;
+  color: rgba(255,255,255,0.45);
+  margin-top: 0.15rem;
+}
+
+/* Project cards (projects page) */
+.portal-project-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 1.25rem;
+}
+
+.portal-project-card {
+  background: var(--dark-2);
+  border: 1px solid rgba(255,255,255,0.08);
+  border-radius: var(--radius-lg);
+  padding: 1.5rem;
+  text-decoration: none;
+  display: block;
+  transition: border-color 0.15s;
+}
+
+.portal-project-card:hover { border-color: var(--orange); }
+
+.portal-project-card-top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 0.75rem;
+}
+
+.portal-project-card-name {
+  font-family: var(--font-display);
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: white;
+}
+
+.portal-project-card-address {
+  font-size: 0.82rem;
+  color: rgba(255,255,255,0.45);
+  margin-bottom: 0.75rem;
+}
+
+.portal-project-card-amount {
+  font-size: 0.85rem;
+  color: rgba(255,255,255,0.6);
+  margin-bottom: 0.75rem;
+}
+
+.portal-project-card-paid { color: #4ade80; }
+
+.portal-project-card-date {
+  font-size: 0.8rem;
+  color: rgba(255,255,255,0.35);
+  margin-top: 0.75rem;
+}
+
+/* Milestone progress */
+.portal-milestone-progress { margin-top: 0.75rem; }
+
+.portal-milestone-label {
+  font-size: 0.78rem;
+  color: rgba(255,255,255,0.45);
+  margin-bottom: 0.4rem;
+}
+
+.portal-progress-bar {
+  height: 4px;
+  background: rgba(255,255,255,0.1);
+  border-radius: 2px;
+  overflow: hidden;
+}
+
+.portal-progress-fill {
+  height: 100%;
+  background: var(--orange);
+  border-radius: 2px;
+  transition: width 0.3s ease;
+}
+
+/* Status badges */
+.portal-status-badge {
+  display: inline-block;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  padding: 0.2rem 0.55rem;
+  border-radius: 3px;
+  white-space: nowrap;
+}
+
+.portal-status-active { background: rgba(74,222,128,0.15); color: #4ade80; }
+.portal-status-completed { background: rgba(99,102,241,0.15); color: #818cf8; }
+.portal-status-on_hold, .portal-status-on-hold { background: rgba(251,191,36,0.15); color: #fbbf24; }
+.portal-status-cancelled { background: rgba(239,68,68,0.15); color: #f87171; }
+.portal-status-pending { background: rgba(251,191,36,0.15); color: #fbbf24; }
+.portal-status-sent { background: rgba(99,102,241,0.15); color: #818cf8; }
+.portal-status-paid { background: rgba(74,222,128,0.15); color: #4ade80; }
+.portal-status-failed { background: rgba(239,68,68,0.15); color: #f87171; }
+.portal-status-voided { background: rgba(107,114,128,0.15); color: #9ca3af; }
+
+/* Detail page */
+.portal-detail-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.25rem;
+}
+
+.portal-detail-card {
+  background: var(--dark-2);
+  border: 1px solid rgba(255,255,255,0.08);
+  border-radius: var(--radius-lg);
+  padding: 1.5rem;
+}
+
+.portal-detail-card-full { grid-column: 1 / -1; }
+
+.portal-detail-card-title {
+  font-family: var(--font-display);
+  font-size: 1rem;
+  font-weight: 700;
+  color: white;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  margin-bottom: 1.25rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.portal-milestone-count {
+  font-size: 0.78rem;
+  color: rgba(255,255,255,0.4);
+  font-weight: 400;
+  text-transform: none;
+  letter-spacing: 0;
+}
+
+.portal-detail-desc {
+  color: rgba(255,255,255,0.6);
+  font-size: 0.9rem;
+  margin-bottom: 1.25rem;
+  line-height: 1.6;
+}
+
+.portal-detail-rows { display: flex; flex-direction: column; gap: 0.65rem; }
+
+.portal-detail-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 1rem;
+  padding-bottom: 0.65rem;
+  border-bottom: 1px solid rgba(255,255,255,0.05);
+}
+
+.portal-detail-row:last-child { border-bottom: none; padding-bottom: 0; }
+
+.portal-detail-label {
+  font-size: 0.8rem;
+  color: rgba(255,255,255,0.4);
+  flex-shrink: 0;
+}
+
+.portal-detail-val {
+  font-size: 0.88rem;
+  color: white;
+  text-align: right;
+}
+
+.portal-detail-val.paid { color: #4ade80; }
+
+/* Milestone list */
+.portal-milestone-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.portal-milestone-item {
+  display: flex;
+  gap: 0.75rem;
+  align-items: flex-start;
+}
+
+.portal-milestone-dot {
+  width: 1.25rem;
+  height: 1.25rem;
+  border-radius: 50%;
+  border: 2px solid rgba(255,255,255,0.2);
+  flex-shrink: 0;
+  font-size: 0.65rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #4ade80;
+  margin-top: 0.1rem;
+}
+
+.portal-milestone-item.completed .portal-milestone-dot {
+  background: rgba(74,222,128,0.2);
+  border-color: #4ade80;
+}
+
+.portal-milestone-title {
+  font-size: 0.9rem;
+  color: white;
+  font-weight: 500;
+}
+
+.portal-milestone-item.completed .portal-milestone-title {
+  color: rgba(255,255,255,0.5);
+  text-decoration: line-through;
+}
+
+.portal-milestone-desc {
+  font-size: 0.8rem;
+  color: rgba(255,255,255,0.4);
+  margin-top: 0.15rem;
+}
+
+.portal-milestone-date {
+  font-size: 0.75rem;
+  color: rgba(255,255,255,0.3);
+  margin-top: 0.15rem;
+}
+
+/* Payment table */
+.portal-payment-table {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.portal-payment-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: var(--dark-2);
+  border: 1px solid rgba(255,255,255,0.08);
+  border-radius: var(--radius);
+  padding: 1rem 1.25rem;
+  gap: 1rem;
+}
+
+.portal-payment-info { flex: 1; }
+
+.portal-payment-desc {
+  font-weight: 600;
+  color: white;
+  font-size: 0.9rem;
+  text-transform: capitalize;
+}
+
+.portal-payment-date {
+  font-size: 0.78rem;
+  color: rgba(255,255,255,0.4);
+  margin-top: 0.15rem;
+}
+
+.portal-payment-right {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.portal-payment-amount {
+  font-weight: 700;
+  color: white;
+  font-size: 0.95rem;
+  white-space: nowrap;
+}
+
+.portal-payment-actions {
+  display: flex;
+  gap: 0.5rem;
+  align-items: center;
+}
+
+/* Pay button */
+.portal-pay-btn {
+  background: var(--orange);
+  color: white;
+  padding: 0.4rem 0.9rem;
+  border-radius: var(--radius);
+  text-decoration: none;
+  font-size: 0.8rem;
+  font-weight: 700;
+  white-space: nowrap;
+  transition: background 0.15s;
+}
+
+.portal-pay-btn:hover { background: var(--orange-dark); }
+
+.portal-invoice-link {
+  color: rgba(255,255,255,0.5);
+  text-decoration: none;
+  font-size: 0.8rem;
+  border: 1px solid rgba(255,255,255,0.15);
+  padding: 0.3rem 0.6rem;
+  border-radius: var(--radius);
+}
+
+.portal-invoice-link:hover { color: white; }
+
+/* Payments page summary */
+.portal-payment-summary {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.25rem;
+  margin-bottom: 2rem;
+}
+
+.portal-summary-card {
+  background: var(--dark-2);
+  border: 1px solid rgba(255,255,255,0.08);
+  border-radius: var(--radius-lg);
+  padding: 1.25rem 1.5rem;
+}
+
+.portal-summary-label {
+  font-size: 0.75rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: rgba(255,255,255,0.4);
+  margin-bottom: 0.5rem;
+}
+
+.portal-summary-value {
+  font-family: var(--font-display);
+  font-size: 1.75rem;
+  font-weight: 700;
+}
+
+.portal-summary-value.paid { color: #4ade80; }
+.portal-summary-value.due { color: var(--orange); }
+
+/* Login page */
+.portal-login-page {
+  min-height: 100vh;
+  background: var(--dark);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 2rem;
+}
+
+.portal-login-card {
+  width: 100%;
+  max-width: 420px;
+  background: var(--dark-2);
+  border: 1px solid rgba(255,255,255,0.08);
+  border-radius: var(--radius-lg);
+  padding: 2.5rem;
+}
+
+.portal-login-header {
+  text-align: center;
+  margin-bottom: 2rem;
+}
+
+.portal-login-title {
+  font-family: var(--font-display);
+  font-size: 1.75rem;
+  font-weight: 700;
+  color: white;
+  letter-spacing: 0.04em;
+}
+
+.portal-login-subtitle {
+  font-size: 0.85rem;
+  color: rgba(255,255,255,0.4);
+  margin-top: 0.25rem;
+}
+
+.portal-login-form {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+.portal-error {
+  background: rgba(239,68,68,0.1);
+  border: 1px solid rgba(239,68,68,0.3);
+  color: #f87171;
+  padding: 0.75rem 1rem;
+  border-radius: var(--radius);
+  font-size: 0.85rem;
+}
+
+.portal-login-btn {
+  width: 100%;
+  background: var(--orange);
+  color: white;
+  border: none;
+  padding: 0.875rem;
+  border-radius: var(--radius);
+  font-weight: 700;
+  font-size: 0.95rem;
+  cursor: pointer;
+  transition: background 0.15s;
+  margin-top: 0.5rem;
+}
+
+.portal-login-btn:hover:not(:disabled) { background: var(--orange-dark); }
+.portal-login-btn:disabled { opacity: 0.6; cursor: not-allowed; }
+
+.portal-login-help {
+  text-align: center;
+  font-size: 0.8rem;
+  color: rgba(255,255,255,0.3);
+  margin-top: 1.5rem;
+}
+
+.portal-login-help a {
+  color: var(--orange);
+  text-decoration: none;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .portal-sidebar {
+    display: none;
+  }
+
+  .portal-main {
+    margin-left: 0;
+  }
+
+  .portal-dashboard-grid,
+  .portal-detail-grid,
+  .portal-payment-summary {
+    grid-template-columns: 1fr;
+  }
+}
